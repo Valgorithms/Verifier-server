@@ -107,7 +107,6 @@ class USPSEndpointTest extends TestCase
     {
         $reflection = new \ReflectionClass($this->endpoint);
         $method = $reflection->getMethod('__xmlstring');
-        $method->setAccessible(true);
 
         $xmlString = $method->invoke($this->endpoint);
 
@@ -119,7 +118,6 @@ class USPSEndpointTest extends TestCase
     {
         $reflection = new \ReflectionClass($this->endpoint);
         $method = $reflection->getMethod('__content');
-        $method->setAccessible(true);
 
         $content = $method->invoke($this->endpoint);
 
