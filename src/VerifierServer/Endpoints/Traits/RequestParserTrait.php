@@ -65,7 +65,8 @@ trait RequestParserTrait
      */
     public static function __getQueryParams(string $request): array
     {
-        parse_str(parse_url($request, PHP_URL_QUERY), $params);
+        $query = parse_url($request, PHP_URL_QUERY);
+        parse_str(is_string($query) ? $query : '', $params);
         return $params;
     }
 }
